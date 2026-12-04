@@ -1,11 +1,11 @@
 /*Code by android developers start here*/
+
 var startLoc = null;
 //var contentName = '152';
 //step 1:-
 var contentName = parseInt(localStorage.getItem("currentbrand"));
 var currentContentId  = parseInt(localStorage.getItem('currentcontent'));
 //ends
-
 checkClickThrough();
 
 document.getElementById("main_content").addEventListener("touchmove", touchHandler, false);
@@ -69,6 +69,7 @@ function touchHandler(e) {
 
 		$("#main_content").swipe({
 	   swipeLeft:function(event, direction, distance, duration, fingerCount) {
+		
 		//alert("swipeleft");
 		//myconsole("swipeleft");
 		var page_id =  parseInt($("#wrapper").attr("rel"));
@@ -82,6 +83,7 @@ function touchHandler(e) {
 	  },
 
 	  swipeRight:function(event, direction, distance, duration, fingerCount) {
+		
 			//alert("swiperight");
 		//myconsole("swiperight");
 		var page_id =  parseInt($("#wrapper").attr("rel"));
@@ -100,10 +102,7 @@ function touchHandler(e) {
         //Default is 75px, set to 0 for demo so any distance triggers swipe
          threshold:0
 	});
-
-
 });
-
 
 function go_nav(direction) {
 var page_id =  parseInt($("#wrapper").attr("rel"));
@@ -136,7 +135,7 @@ if(direction == 'b') {
   "callback" : "checkLastPgFn"
   };
 
-	//window.messageHandler.postMessage(JSON.stringify(params)); //pageswipe
+	window.messageHandler.postMessage(JSON.stringify(params)); //pageswipe
 	
 		//window.location = "js-call:" + "1" + ":" + encodeURIComponent(JSON.stringify({query:'NODATA', type:'brandNavigation', callback:'checkLastPgFn'}));
     }else{
@@ -153,16 +152,16 @@ if(direction == 'b') {
   "callback" : "checkLastPgFn"
   };
 
-	//window.messageHandler.postMessage(JSON.stringify(params)); //pageswipe
+	window.messageHandler.postMessage(JSON.stringify(params)); //pageswipe
 	}
 	
 }else {
 	
 
-	if(page_id <= 2){
+	if(page_id <= 1){
 		page_id = page_id + 1;
 		//alert(page_id);
-		if(page_id == 3){
+		if(page_id == 2){
             flag=1;
         }
 	}
@@ -182,7 +181,7 @@ if(direction == 'b') {
   };
 
 
-	//window.messageHandler.postMessage(JSON.stringify(params)); //pageswipe
+	window.messageHandler.postMessage(JSON.stringify(params)); //pageswipe
 		 //window.location = "js-call:" + "1" + ":" + encodeURIComponent(JSON.stringify({query:'NODATA', type:'brandNavigation', callback:'checkLastPgFn'}));
     }else{
         localStorage.setItem("gotoNextPrevBrand" ,0);
@@ -198,7 +197,7 @@ if(direction == 'b') {
   "callback" : "checkLastPgFn"
   };
 
-	//window.messageHandler.postMessage(JSON.stringify(params)); //pageswipe
+	window.messageHandler.postMessage(JSON.stringify(params)); //pageswipe
   
     }
 
@@ -214,6 +213,7 @@ if(flag==0){
 var pg_content = set_pg_content(page_id);
 
 	$("#main_content").html(pg_content);
+    if (page_id === 1) startMoment();
 }
 	//console.log("pg : "+page_id);
 	if(page_id==4){
@@ -244,15 +244,15 @@ var pg_content = set_pg_content(page_id);
 }
 
 function set_pg_content(pg_id){
+//step 6:-
+//console.log("++++++++pg_id++++"+pg_id+"+++++++currentslide++++++"+localStorage.getItem("currentslide")+"++++++previousslide++++++"+localStorage.getItem("previousslide"));
+		
 $(".reference").removeClass("active");
 currentSlide();
 var selectedContentPath='';
 switch(pg_id){
 	case 1:
-	content='<link rel="stylesheet" type="text/css" href="slide1/slide1.css" media="screen"/><div class="s1"><img src="slide1/s1.png" width="1080" height="810" alt=""/></div><div class="s2"><img src="slide1/s2.png"/></div><div class="s3"><img src="slide1/s3.png"/></div><div class="s4"><img src="slide1/s4.png"/></div><div class="s5"><img src="slide1/s5.png"/></div><div class="s6"><img src="slide1/s6.png"/></div><div class="s7"><img src="slide1/s7.png"/></div><div class="s8"><img src="slide1/s8.png"/></div>';
-	break;
-	case 2:
-	content='<link rel="stylesheet" type="text/css" href="slide2/slide2.css" media="screen"/><div class="s1"><img src="slide2/s1.png" width="1080" height="810" alt=""/></div><div class="s2"><img src="slide2/s2.png"/></div><div class="s3"><img src="slide2/s3.gif"/></div><div class="s4"><img src="slide2/s4.png"/></div><div class="s5"><img src="slide2/s5.png"/></div><div class="s6"><img src="slide2/s6.png"/></div><div class="s7"><img src="slide2/s7.png"/></div><div class="s8"><img src="slide2/s8.png"/></div>';
+	content = momentMarkup;
 	break;
 }
 
@@ -266,6 +266,7 @@ function showDiv() {
 function showDiv2() {
    document.getElementById('welcomeDiv2').style.display = "block";
 }
+
 
 function open_page(url,page_id){
 	 //alert("===openpage====");
@@ -292,13 +293,14 @@ function open_page(url,page_id){
   "callback" : "checkLastPgFn"
   };
 
-	//window.messageHandler.postMessage(JSON.stringify(params)); //pageswipe
-
+	window.messageHandler.postMessage(JSON.stringify(params)); //pageswipe
+	
 	 $("#wrapper").attr("rel",page_id);
 	 var content="";
 	 var pg_content = set_pg_content(page_id);
 
 	 	$("#main_content").html(pg_content);
+    if (page_id === 1) startMoment();
 
 	 if(page_id==4){
 		$(".box2").click(function(event) {
@@ -337,6 +339,7 @@ function open_page(url,page_id){
     if(currentslide == 2){
 	document.getElementById("click_through").innerHTML='';
 		}
+
 	}
 
 	function checkBtns(refNum){
@@ -393,8 +396,6 @@ function currentTimeInDatabaseFormat(){//to get current time in dd-mm-yyyy hh:mm
 	return duration;
 }
 
-// new js
-
 $(document).ready(function(){
 	$('body').on('click','.touchbtn',function(){
 		$('.right_arrow').trigger( "click" );
@@ -405,3 +406,232 @@ $(document).ready(function(){
 		$('.touchbtn').css("display","block");
 	})
 })
+
+/*--------------------- animation javascript -----------------------*/
+
+function hit_pop1() {
+	$('.hit_1').css("display","block");
+	$('.hit_close1').css("display","block");
+	$('.hit_pop1').css("display","none");
+}
+
+function hit_pop2() {
+	$('.hit_2').css("display","block");
+	$('.hit_close1').css("display","block");
+	$('.hit_pop2').css("display","none");
+}
+
+function hit_pop3() {
+	$('.hit_3').css("display","block");
+	$('.hit_close1').css("display","block");
+	$('.hit_pop3').css("display","none");
+}
+
+function hit_pop4() {
+	$('.hit_4').css("display","block");
+	$('.hit_close1').css("display","block");
+	$('.hit_pop4').css("display","none");
+}
+
+function hit_pop5() {
+	$('.hit_5').css("display","block");
+	$('.hit_close1').css("display","block");
+	$('.hit_pop5').css("display","none");
+}
+
+function hit_pop6() {
+	$('.hit_6').css("display","block");
+	$('.hit_close1').css("display","block");
+	$('.hit_pop6').css("display","none");
+}
+
+function hit_pop7() {
+	$('.hit_7').css("display","block");
+	$('.hit_close1').css("display","block");
+	$('.hit_pop7').css("display","none");
+}
+
+function hit_close1() {
+	$('.hit_1').css("display","none");
+	$('.hit_2').css("display","none");
+	$('.hit_3').css("display","none");
+	$('.hit_4').css("display","none");
+	$('.hit_5').css("display","none");
+	$('.hit_6').css("display","none");
+	$('.hit_7').css("display","none");
+	$('.hit_pop1').css("display","block");
+	$('.hit_pop2').css("display","block");
+	$('.hit_pop3').css("display","block");
+	$('.hit_pop4').css("display","block");
+	$('.hit_pop5').css("display","block");
+	$('.hit_pop6').css("display","block");
+	$('.hit_pop7').css("display","block");
+	$('.hit_close1').css("display","none");
+}
+
+function takeCover() {
+		open_page("",1);
+}
+// Slide 1. Positions below use the original 1080 x 810 artwork coordinates.
+var momentAudio;
+var closeMoment;
+function startMoment() {
+    if (closeMoment) closeMoment();
+    var stage = document.getElementById('moment');
+    if (!stage) return;
+    var $stage = $(stage);
+    var ring = stage.querySelector('.ring');
+    var portraits = stage.querySelectorAll('.portrait');
+    var video = stage.querySelector('video');
+    var home = {x: 705, y: 676};
+    var held = null, active = false, finger = null, count = 0;
+    var ready = false, closed = false, playRequested = false;
+    var introTimer, openingTimer, fallbackTimer;
+    var $doc = $(document);
+    function fit() {
+        var width = Math.min(1080, document.documentElement.clientWidth, window.innerHeight * 4 / 3);
+        $('#wrapper').css('max-width', width + 'px');
+    }
+    fit();
+    $(window).on('resize.moment', fit);
+    function open() {
+        if (closed) return;
+        $stage.addClass('opening');
+        openingTimer = setTimeout(function () { ready = true; }, 2550);
+    }
+    var images = stage.querySelectorAll('img'), remaining = images.length;
+    function loaded() { if (--remaining === 0) open(); }
+    $.each(images, function () {
+        if (this.complete) loaded();
+        else $(this).one('load.moment error.moment', loaded);
+    });
+
+    function position(el, p) {
+        el.style.left = (p.x / 1080 * 100) + '%';
+        el.style.top = (p.y / 810 * 100) + '%';
+    }
+    function point(event) {
+        var e = event.originalEvent || event, t = e;
+        if (e.changedTouches) {
+            t = null;
+            for (var i = 0; i < e.changedTouches.length; i++) {
+                if (finger === null || e.changedTouches[i].identifier === finger) {
+                    t = e.changedTouches[i]; break;
+                }
+            }
+        }
+        if (!t) return null;
+        var box = stage.getBoundingClientRect();
+        return {x: (t.clientX-box.left)*1080/box.width, y: (t.clientY-box.top)*810/box.height, id: t.identifier};
+    }
+    function sound(success) {
+        if (!momentAudio) return;
+        var now = momentAudio.currentTime;
+        var osc = momentAudio.createOscillator(), gain = momentAudio.createGain();
+        osc.frequency.setValueAtTime(success ? 540 : 390, now);
+        osc.frequency.exponentialRampToValueAtTime(success ? 890 : 570, now + .12);
+        gain.gain.setValueAtTime(.001, now);
+        gain.gain.exponentialRampToValueAtTime(.11, now + .014);
+        gain.gain.exponentialRampToValueAtTime(.001, now + .22);
+        osc.connect(gain); gain.connect(momentAudio.destination);
+        osc.start(now); osc.stop(now + .23);
+    }
+    function move(p) {
+        position(ring, p);
+        if (held === null) {
+            var nearest = null, best = Infinity;
+            $.each(portraits, function (i) {
+                if ($(this).hasClass('placed')) return;
+                var dx = p.x - (i === 0 ? 312 : 510), dy = p.y - 272;
+                var distance = dx*dx + dy*dy;
+                if (Math.abs(dx) < 69 && Math.abs(dy) < 63 && distance < best) {
+                    nearest = this; best = distance;
+                }
+            });
+            if (nearest) {
+                held = nearest; $(held).addClass('held'); sound(false);
+            }
+        }
+        if (held) position(held, p);
+    }
+    function reset() {
+        if (held) {
+            $(held).removeClass('held');
+            held.style.left = ''; held.style.top = '';
+        }
+        held = null; active = false; finger = null;
+        position(ring, home); $doc.off('.momentDrag');
+    }
+    function end(event) {
+        var p = point(event);
+        if (!p) return;
+        event.preventDefault(); event.stopPropagation();
+        if (event.type !== 'touchcancel') {
+            move(p);
+            if (held && p.x >= 330 && p.x <= 516 && p.y >= 246 && p.y <= 586) {
+                $(held).removeClass('held').addClass('placed');
+                position(held, {x: 424, y: 324});
+                held.style.zIndex = String(2 + count);
+                held = null; count++; sound(true);
+            }
+        }
+        reset();
+        if (count === 2) {
+            ready = false;
+            $(ring).add(stage.querySelector('.prompt')).hide();
+            // Prime the same inline player inside the final release gesture.
+            var prime = video.play();
+            video.pause();
+            if (prime && prime.catch) prime.catch(function () {});
+            $stage.trigger('brepizo:complete');
+        }
+    }
+    function drag(event) {
+        var p = point(event);
+        if (!p) return;
+        event.preventDefault(); event.stopPropagation(); move(p);
+    }
+    $stage.on('mousedown.moment touchstart.moment', function (event) {
+        if ($(event.target).is('button')) return;
+        var p = point(event);
+        if (!p || Math.abs(p.x-home.x)>64 || Math.abs(p.y-home.y)>64) return;
+        event.stopPropagation();
+        if (!ready || active) return;
+        if (event.type === 'mousedown' && event.which !== 1) return;
+        event.preventDefault(); event.stopPropagation();
+        $stage.addClass('drag-started');
+        active = true; finger = p.id == null ? null : p.id;
+        var Audio = window.AudioContext || window.webkitAudioContext;
+        if (Audio && !momentAudio) momentAudio = new Audio();
+        if (momentAudio && momentAudio.state === 'suspended') momentAudio.resume();
+        if (video.readyState === 0) video.load();
+        var touch = event.type === 'touchstart';
+        $doc.on(touch ? 'touchmove.momentDrag' : 'mousemove.momentDrag', drag)
+            .on(touch ? 'touchend.momentDrag touchcancel.momentDrag' : 'mouseup.momentDrag', end);
+    });
+    // One event per completed scene. Keep the scene visible until video is playing.
+    function playIntro() {
+        if (closed) return;
+        playRequested = true;
+        $stage.removeClass('needs-tap');
+        function fallback() { if (!closed && video.paused) $stage.addClass('needs-tap'); }
+        var result = video.play();
+        if (result && result.catch) result.catch(fallback);
+        clearTimeout(fallbackTimer);
+        fallbackTimer = setTimeout(fallback, 1400);
+    }
+    $stage.one('brepizo:complete.moment', function () {
+        introTimer = setTimeout(playIntro, 1000);
+    });
+    $(video).on('playing.moment', function () {
+        if (playRequested) $stage.removeClass('needs-tap').addClass('playing');
+    });
+    $stage.find('.play-intro').on('click.moment', playIntro);
+    $(window).on('blur.moment', function () { if (active) reset(); });
+    closeMoment = function () {
+        closed = true; reset(); video.pause();
+        clearTimeout(openingTimer); clearTimeout(introTimer); clearTimeout(fallbackTimer);
+        $(window).off('.moment'); $stage.off('.moment'); $(images).off('.moment');
+        $('#wrapper').css('max-width', '');
+    };
+}

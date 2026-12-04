@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8"/>
 <meta http-equiv="cache-control" content="max-age=200"/>
-<meta name="viewport" content="initial-scale=1, maximum-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
 <meta http-equiv="X-UA-Compatible" content="chrome=1">
-<title>Corcium XT</title>
+<title>CV</title>
 <link rel="stylesheet" type="text/css" href="animate.css" media="screen"/>
 <link rel="stylesheet" type="text/css" href="global.css" media="screen"/>
+<link rel="stylesheet" href="slide1/slide1.css">
 
 <script src="jquery.min.js" type="text/javascript" language="javascript"></script>
 <script src="jquery.mobile.custom.min.js" type="text/javascript" language="javascript"></script>
@@ -20,12 +21,29 @@
     <div class="left_arrow" ><img src="left_arrow.png" alt="previous icon" width="23" height="23" ></div>
     <div class="right_arrow" ><img src="right_arrow.png" alt="next icon" width="23" height="23"></div>
   </div>
-  <div id="main_content"></div>
+  <div id="main_content"><div id="moment" aria-label="Complete the moment activity">
+  <img class="garden" src="slide1/s1.png" alt="">
+  <img class="portrait first" src="slide1/s2.png" alt="First portrait">
+  <img class="portrait second" src="slide1/s3.png" alt="Second portrait">
+  <img class="family" src="slide1/s4.png" alt="Family on the bench">
+  <img class="bicycle" src="slide1/s5.png" alt="">
+  <img class="ring" src="slide1/s6.png" alt="Drag the green circle to a portrait, then onto the seated man">
+  <div class="moment-copy">
+    <div class="headline" role="img" aria-label="In Schizophrenia, Moments to be rejoiced can feel incomplete">
+      <img class="word-in" src="slide1/s8.png" alt="">
+      <img class="diagnosis" src="slide1/s8.png" alt="">
+      <img class="moments-line" src="slide1/s8.png" alt="">
+      <img class="last-line" src="slide1/s8.png" alt="">
+    </div>
+    <img class="prompt" src="slide1/s7.png" alt="Complete the moment">
+  </div>
+  <video preload="auto" playsinline webkit-playsinline src="slide1/Intro_Brepizo.mp4"></video>
+  <button class="play-intro" type="button">Play introduction</button>
+</div></div>
   <div class="reference active">
     <div class="box">
       <div class="slide_jumper">
 		  <div class="slides"><img src="thumbs/01.png" alt=""></div>
-		  <div class="slides"><img src="thumbs/02.png" alt=""></div>
       </div>
     </div>
     <div class="box_btn"></div>
@@ -35,19 +53,8 @@
 <div id="click_through" > </div>
 <script src="global.js" type="text/javascript" language="javascript"></script> 
 <script>
-
-$(document).ready(function(){
-  // jQuery(".next").bind(event, function(){
-  //     document.location = 'VoltarenVAsb/VoltarenVAsb.html';
-  //     });
-var selectedContentPath = 'slide1/';
-//  document.getElementById("main_content").innerHTML='<object type="text/html" width="1080px" height="810px" data="'+selectedContentPath+"Dlight1.htm"+'"></object>';
-
-
-$("#main_content").html('<link rel="stylesheet" type="text/css" href="slide1/slide1.css" media="screen"/><div class="s1"><img src="slide1/s1.png" width="1080" height="810" alt=""/></div><div class="s2"><img src="slide1/s2.png"/></div><div class="s3"><img src="slide1/s3.png"/></div><div class="s4"><img src="slide1/s4.png"/></div><div class="s5"><img src="slide1/s5.png"/></div><div class="s6"><img src="slide1/s6.png"/></div><div class="s7"><img src="slide1/s7.png"/></div><div class="s8"><img src="slide1/s8.png"/></div>');
-
-});
-</script> 
-
+var momentMarkup = document.getElementById("main_content").innerHTML;
+$(startMoment);
+</script>
 </body>
 </html>
