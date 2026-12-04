@@ -135,7 +135,14 @@ if(direction == 'b') {
   "callback" : "checkLastPgFn"
   };
 
-	window.messageHandler.postMessage(JSON.stringify(params)); //pageswipe
+	setTimeout(function () {
+        if (
+          window.messageHandler &&
+          typeof window.messageHandler.postMessage === "function"
+        ) {
+          window.messageHandler.postMessage(JSON.stringify(params));
+        }
+      }, 0); //pageswipe //pageswipe
 	
 		//window.location = "js-call:" + "1" + ":" + encodeURIComponent(JSON.stringify({query:'NODATA', type:'brandNavigation', callback:'checkLastPgFn'}));
     }else{
@@ -152,7 +159,14 @@ if(direction == 'b') {
   "callback" : "checkLastPgFn"
   };
 
-	window.messageHandler.postMessage(JSON.stringify(params)); //pageswipe
+	setTimeout(function () {
+        if (
+          window.messageHandler &&
+          typeof window.messageHandler.postMessage === "function"
+        ) {
+          window.messageHandler.postMessage(JSON.stringify(params));
+        }
+      }, 0); //pageswipe //pageswipe
 	}
 	
 }else {
@@ -181,7 +195,14 @@ if(direction == 'b') {
   };
 
 
-	window.messageHandler.postMessage(JSON.stringify(params)); //pageswipe
+	setTimeout(function () {
+        if (
+          window.messageHandler &&
+          typeof window.messageHandler.postMessage === "function"
+        ) {
+          window.messageHandler.postMessage(JSON.stringify(params));
+        }
+      }, 0); //pageswipe //pageswipe
 		 //window.location = "js-call:" + "1" + ":" + encodeURIComponent(JSON.stringify({query:'NODATA', type:'brandNavigation', callback:'checkLastPgFn'}));
     }else{
         localStorage.setItem("gotoNextPrevBrand" ,0);
@@ -197,7 +218,14 @@ if(direction == 'b') {
   "callback" : "checkLastPgFn"
   };
 
-	window.messageHandler.postMessage(JSON.stringify(params)); //pageswipe
+	setTimeout(function () {
+        if (
+          window.messageHandler &&
+          typeof window.messageHandler.postMessage === "function"
+        ) {
+          window.messageHandler.postMessage(JSON.stringify(params));
+        }
+      }, 0); //pageswipe //pageswipe
   
     }
 
@@ -293,7 +321,14 @@ function open_page(url,page_id){
   "callback" : "checkLastPgFn"
   };
 
-	window.messageHandler.postMessage(JSON.stringify(params)); //pageswipe
+	setTimeout(function () {
+        if (
+          window.messageHandler &&
+          typeof window.messageHandler.postMessage === "function"
+        ) {
+          window.messageHandler.postMessage(JSON.stringify(params));
+        }
+      }, 0); //pageswipe //pageswipe
 	
 	 $("#wrapper").attr("rel",page_id);
 	 var content="";
